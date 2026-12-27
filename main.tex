@@ -1,0 +1,270 @@
+% !TEX program = pdflatex
+% !TEX root = main.tex
+% !BIB program = biber
+% =====================================================================
+%  Tesi di Laurea Magistrale — Università degli Studi della Tuscia
+%  DISTU — Archeologia e Storia dell'Arte. Tutela e Valorizzazione
+%  Compilatore: pdfLaTeX. Bibliografia: Biber.
+%  Dati personali e titolo: modificare dati_tesi.tex.
+% =====================================================================
+
+% --- Impaginazione ----------------------------------------------------
+% Predefinita: solo fronte, adatta al PDF da caricare su GOMP.
+\documentclass[12pt,a4paper,oneside,openany]{book}
+
+% Alternativa per stampa fronte-retro:
+% commentare la riga \documentclass qui sopra e decommentare la seguente.
+% \documentclass[12pt,a4paper,twoside,openright]{book}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,italian]{babel}
+\usepackage{ebgaramond}
+\usepackage{etoolbox}
+
+\usepackage[a4paper,top=3cm,bottom=3cm,left=3.5cm,right=3cm,headheight=16pt]{geometry}
+% In modalità twoside i margini si adattano automaticamente alla rilegatura.
+\makeatletter
+\if@twoside
+  \geometry{inner=3.5cm,outer=3cm}
+\fi
+\makeatother
+
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage[autostyle=true]{csquotes}
+\usepackage{quoting}
+\usepackage{graphicx}
+\graphicspath{{immagini/}}
+\usepackage{xcolor}
+\definecolor{unitusblu}{RGB}{26,61,130}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=bf,skip=8pt}
+
+% --- Bibliografia -----------------------------------------------------
+% Predefinito: citazioni in nota, con ibidem e op. cit.
+\usepackage[
+  backend=biber,
+  style=verbose-trad2,
+  sorting=nyt,
+  giveninits=false,
+  maxbibnames=99,
+  date=year,
+  backref=false
+]{biblatex}
+
+% Alternativa autore-anno:
+% commentare l'intero blocco biblatex qui sopra e decommentare questo.
+% \usepackage[
+%   backend=biber,
+%   style=authoryear,
+%   sorting=nyt,
+%   giveninits=false,
+%   maxbibnames=99,
+%   date=year,
+%   dashed=false
+% ]{biblatex}
+
+\addbibresource{bibliografia.bib}
+
+% --- Titoli, testatine e numeri di pagina -----------------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\centering\singlespacing\color{unitusblu}}
+  {\large\scshape\chaptertitoloetichetta}
+  {12pt}
+  {\huge\bfseries}
+\newcommand{\chaptertitoloetichetta}{Capitolo \thechapter}
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\centering\singlespacing\color{unitusblu}}
+  {}
+  {0pt}
+  {\huge\bfseries}
+\titlespacing*{\chapter}{0pt}{0pt}{30pt}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\singlespacing\color{unitusblu}}
+  {\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\singlespacing}
+  {\thesubsection}{0.8em}{}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\makeatletter
+\if@twoside
+  \fancyhead[LE]{\small\nouppercase{\leftmark}}
+  \fancyhead[RO]{\small\nouppercase{\rightmark}}
+\else
+  \fancyhead[R]{\small\nouppercase{\leftmark}}
+\fi
+\makeatother
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\usepackage{emptypage}
+
+% --- Pacchetti opzionali ----------------------------------------------
+% Inserimento di pagine PDF (ad esempio documenti d'archivio scansionati):
+\usepackage{pdfpages}
+
+% Indice analitico: decommentare le due righe seguenti e le relative
+% righe alla fine del documento; usare \index{termine} nel testo.
+% \usepackage{imakeidx}
+% \makeindex[title=Indice analitico]
+
+% --- Collegamenti e metadati ------------------------------------------
+\usepackage[
+  colorlinks=true,
+  linkcolor=unitusblu,
+  citecolor=black,
+  urlcolor=unitusblu,
+  bookmarksnumbered=true,
+  bookmarksopen=true
+]{hyperref}
+
+\input{dati_tesi}
+
+\hypersetup{
+  pdftitle={\titolotesi},
+  pdfauthor={\nomecandidato},
+  pdfsubject={Tesi di Laurea Magistrale — \nomeuniversita{} — \nomedipartimento{} — \classecorso{} — \disciplina},
+  pdfkeywords={\parolechiave},
+  pdflang={it-IT}
+}
+
+% Capitolo non numerato, presente nell'indice e nelle testatine.
+\newcommand{\capitolononumerato}[1]{%
+  \cleardoublepage
+  \chapter*{#1}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+}
+
+% Scheda di catalogo: \campoScheda{Nome del campo}{Contenuto}
+\newcommand{\campoScheda}[2]{%
+  \par\noindent{\bfseries #1:}\enspace #2\par\vspace{0.35em}%
+}
+
+% Immagine con controllo di esistenza:
+% \immagine[larghezza]{nome_file.png}
+\newcommand{\immagine}[2][\textwidth]{%
+  \IfFileExists{immagini/#2}{%
+    \includegraphics[width=#1,height=0.65\textheight,keepaspectratio]{immagini/#2}%
+  }{%
+    \fbox{\parbox[c][4cm][c]{\dimexpr#1-2\fboxsep-2\fboxrule\relax}{%
+      \centering\singlespacing
+      Immagine mancante\par
+      Caricare il file \texttt{\detokenize{#2}}\par
+      nella cartella \texttt{immagini/}%
+    }}%
+  }%
+}
+
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+
+% --- Comandi specifici per questa tesi --------------------------------
+% Segnatura: \aspr{1}{14} -> ASPr, Raccolta Ronchini, b. 1, fasc. 14
+\newcommand{\aspr}[2]{ASPr, \textit{Raccolta Ronchini}, b.~#1, fasc.~#2}
+\newcommand{\asprb}[1]{ASPr, \textit{Raccolta Ronchini}, bb.~#1}
+
+% Indicazioni di lavoro visibili nella bozza.
+% Per nasconderle nella versione finale: \lavorofalse
+\newif\iflavoro
+\lavorotrue
+\newcommand{\dalavorare}[1]{%
+  \iflavoro
+  \par\smallskip
+  \begin{quote}\small\color{unitusblu}\textbf{[Da sviluppare]}\enspace #1\end{quote}
+  \smallskip
+  \fi
+}
+
+% Scheda documentaria: ambiente basato su longtable, utilizzabile
+% anche per schede che proseguono sulla pagina successiva.
+\newcommand{\rigaScheda}[2]{\textbf{#1} & #2 \\ \midrule}
+\newenvironment{schedaArchivistica}[2]{%
+  \par\medskip
+  \phantomsection
+  \addcontentsline{toc}{section}{Scheda #1 — #2}%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-3.1cm-4\tabcolsep\relax}@{}}
+  \toprule
+  \multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep\relax}@{}}{\textbf{\color{unitusblu}Scheda #1 — #2}} \\
+  \midrule
+  \endhead
+}{%
+  \bottomrule
+  \end{longtable}
+  \par\medskip
+}
+
+% Bibliografia suddivisa per categorie.
+% Per stampare anche le voci non citate, lasciare attivo \nocite{*}.
+% Per stampare soltanto le opere citate, commentare la riga seguente.
+\AtBeginDocument{\nocite{*}}
+
+\begin{document}
+
+% ======================== PARTE INIZIALE ==============================
+\frontmatter
+\input{frontespizio}
+\input{sezioni/abstract}
+
+\cleardoublepage
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ======================== PARTE CENTRALE ==============================
+\mainmatter
+\input{sezioni/introduzione}
+\input{capitoli/cap1_biografia}
+\input{capitoli/cap2_archivio_farnese}
+\input{capitoli/cap3_raccolta_ronchini}
+\input{capitoli/cap4_documenti_farnesiani}
+\input{sezioni/conclusioni}
+
+% ======================== PARTE FINALE ================================
+\backmatter
+\input{sezioni/catalogo_tavole}
+
+\cleardoublepage
+\printbibheading[heading=bibintoc,title={Fonti e bibliografia}]
+\printbibliography[heading=subbibliography,title={Fonti archivistiche e inventari},keyword=archivi]
+\printbibliography[heading=subbibliography,title={Normativa e repertori},keyword=normativa]
+\printbibliography[heading=subbibliography,title={Opere di Amadio Ronchini},keyword=opere]
+\printbibliography[heading=subbibliography,title={Studi e letteratura secondaria},keyword=studi]
+% Alternativa: bibliografia unica. Commentare le sei righe precedenti
+% e decommentare la seguente.
+% \printbibliography[heading=bibintoc,title={Bibliografia}]
+
+\cleardoublepage
+\makeatletter\@mainmattertrue\makeatother
+\appendix
+\titleformat{name=\chapter}[display]{\normalfont\centering\singlespacing\color{unitusblu}}{\large\scshape Appendice \thechapter}{20pt}{\huge\bfseries}
+% Le appendici sono numerate con lettere e inserite nell'indice.
+\input{sezioni/appendice}
+\cleardoublepage
+\makeatletter\@mainmatterfalse\makeatother
+\input{sezioni/ringraziamenti}
+
+% \cleardoublepage
+% \printindex
+
+\end{document}

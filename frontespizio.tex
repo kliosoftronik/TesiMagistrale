@@ -1,0 +1,65 @@
+% Frontespizio — i dati si modificano esclusivamente in dati_tesi.tex.
+\begin{titlepage}
+  \thispagestyle{empty}
+  \singlespacing
+  \centering
+  \setlength{\parindent}{0pt}
+
+  \IfFileExists{immagini/logo_unitus.png}{%
+    \includegraphics[width=10.2cm,height=3.8cm,keepaspectratio]{immagini/logo_unitus.png}%
+  }{%
+    \fbox{\parbox[c][3.2cm][c]{0.82\textwidth}{%
+      \centering
+      \textbf{Spazio per il logo ufficiale UNITUS}\par\vspace{0.4em}
+      Caricare il logo ufficiale dell'Università degli Studi della Tuscia\par
+      nel progetto Overleaf come \texttt{immagini/logo\_unitus.png}.%
+    }}%
+  }
+
+  \vspace{0.8cm}
+  {\color{unitusblu}\Large\bfseries \MakeUppercase{\nomeuniversita}\par}
+  \vspace{0.35cm}
+  {\large\begin{minipage}{0.92\textwidth}\centering \nomedipartimento\end{minipage}\par}
+
+  \vspace{0.55cm}
+  {\color{unitusblu}\rule{0.85\textwidth}{0.6pt}\par}
+  \vspace{0.45cm}
+  {\large\begin{minipage}{0.92\textwidth}\centering \nomecorso\end{minipage}\par}
+  \vspace{0.3cm}
+  {\large Classe \classecorso{} — \disciplina\par}
+
+  \vfill
+  {\color{unitusblu}\Huge\bfseries \titolotesi\par}
+  \ifdefempty{\sottotitolotesi}{}{%
+    \vspace{0.45cm}
+    {\Large\itshape \sottotitolotesi\par}%
+  }
+  \vfill
+
+  \begin{minipage}[t]{0.48\textwidth}
+    \raggedright
+    {\scshape\large \etichettarelatore\par}
+    \vspace{0.2cm}
+    {\large \nomerelatore\par}
+    \ifdefempty{\nomecorrelatore}{}{%
+      \vspace{0.55cm}
+      {\scshape\large \etichettacorrelatore\par}
+      \vspace{0.2cm}
+      {\large \nomecorrelatore\par}%
+    }
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \raggedleft
+    {\scshape\large \etichettacandidato\par}
+    \vspace{0.2cm}
+    {\large \nomecandidato\par}
+    \vspace{0.15cm}
+    {\large Matricola \matricola\par}
+  \end{minipage}
+
+  \vfill
+  {\color{unitusblu}\rule{0.85\textwidth}{0.6pt}\par}
+  \vspace{0.4cm}
+  {\large Anno Accademico \annoaccademico\par}
+\end{titlepage}
